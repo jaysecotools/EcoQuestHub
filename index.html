@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoQuest Hub</title>
+
+<link rel="stylesheet" href="css/styles.css">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+/* Page Base */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #143b2e;
+  background: linear-gradient(120deg, #eaf7f2, #f4fbf8, #e6f5ef);
+  overflow-x: hidden;
+}
+
+/* ===== Animated Blob Background ===== */
+.blob-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  filter: blur(50px);
+}
+
+.blob {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle at 30% 30%, #4fbf9a, #2f8f6f);
+  opacity: 0.25;
+  border-radius: 50%;
+  animation: blobMove 24s infinite ease-in-out, blobMorph 14s infinite ease-in-out;
+}
+
+.blob.alt {
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle at 30% 30%, #78d8b8, #4fbf9a);
+  opacity: 0.2;
+  animation-delay: 6s;
+}
+
+/* Blob motion */
+@keyframes blobMove {
+  0% { transform: translate(-15%, -10%); }
+  50% { transform: translate(75%, 45%); }
+  100% { transform: translate(-15%, -10%); }
+}
+
+@keyframes blobMorph {
+  0% { border-radius: 42% 58% 55% 45% / 45% 50% 50% 55%; }
+  50% { border-radius: 58% 42% 45% 55% / 55% 45% 55% 45%; }
+  100% { border-radius: 42% 58% 55% 45% / 45% 50% 50% 55%; }
+}
+
+/* ===== Header ===== */
+header {
+  text-align: center;
+  padding: 3rem 1.6rem 2.6rem;
+  color: white;
+  background: linear-gradient(135deg, #2f8f6f, #4fbf9a);
+  border-bottom-left-radius: 34px;
+  border-bottom-right-radius: 34px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  letter-spacing: 0.3px;
+}
+
+header p {
+  margin-top: 0.6rem;
+  opacity: 0.95;
+  font-size: 1.05rem;
+}
+
+/* ===== Grid Layout ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.4rem;
+  padding: 2.2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 1.6rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease;
+  border-left: 6px solid #4fbf9a;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover Lift */
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.14);
+  border-left-color: #2f8f6f;
+}
+
+/* Soft highlight sweep */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+/* Titles */
+.card h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+.card p {
+  margin-bottom: 0;
+  opacity: 0.85;
+}
+
+/* Coming Soon */
+.coming-soon {
+  opacity: 0.55;
+  border-left-color: #aaa;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 1.6rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+</style>
+</head>
+<body>
+
+<div class="blob-layer">
+  <div class="blob"></div>
+  <div class="blob alt"></div>
+</div>
+
+<header>
+  <h1>EcoQuest Hub</h1>
+  <p>Choose a regional EcoQuest environmental learning game</p>
+</header>
+
+<main class="grid">
+
+  <a class="card" href="EcoQuestNSW/">
+    <h2>EcoQuest NSW</h2>
+    <p>New South Wales</p>
+  </a>
+
+  <a class="card" href="EcoQuestNT/">
+    <h2>EcoQuest NT</h2>
+    <p>Northern Territory</p>
+  </a>
+
+  <a class="card" href="EcoQuestQLD/">
+    <h2>EcoQuest QLD</h2>
+    <p>Queensland</p>
+  </a>
+
+  <a class="card" href="EcoQuestSA/">
+    <h2>EcoQuest SA</h2>
+    <p>South Australia</p>
+  </a>
+
+  <a class="card" href="EcoQuestTAS/">
+    <h2>EcoQuest TAS</h2>
+    <p>Tasmania</p>
+  </a>
+
+  <a class="card" href="EcoQuestVic/">
+    <h2>EcoQuest VIC</h2>
+    <p>Victoria</p>
+  </a>
+
+  <a class="card" href="EcoQuestWA/">
+    <h2>EcoQuest WA</h2>
+    <p>Western Australia</p>
+  </a>
+
+  <a class="card" href="EcoQuestGippsland/">
+    <h2>EcoQuest Gippsland</h2>
+    <p>Regional Victoria</p>
+  </a>
+
+  <div class="card coming-soon">
+    <h2>EcoQuest ACT</h2>
+    <p>Coming soon</p>
+  </div>
+
+</main>
+
+<footer>
+  <p>Created by Jay Rowley — EcoQuest Environmental Learning Games</p>
+</footer>
+
+</body>
+</html>
