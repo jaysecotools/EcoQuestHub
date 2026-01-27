@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EcoQuest: Queensland — User Guide</title>
+
+<style>
+  :root{
+    --bg: #f7faf9;
+    --card: #ffffff;
+    --muted: #58606a;
+    --accent: #0d7a7d;
+    --accent-2: #087577;
+    --reef-blue: #0288d1;
+    --rainforest-green: #2e7d32;
+    --border: #e6e9eb;
+    --maxw: 1150px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color:#112;
+    background:linear-gradient(180deg,var(--bg),#f2f5f6);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:var(--maxw);
+    display:grid;
+    grid-template-columns: 300px 1fr;
+    gap:20px;
+    align-items:start;
+  }
+
+  /* Sidebar / ToC */
+  nav.toc{
+    position:sticky;
+    top:28px;
+    height:calc(100vh - 56px);
+    overflow:auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.8));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:0 6px 18px rgba(16,24,32,0.06);
+  }
+  nav.toc h2{
+    margin:0 0 0.5rem;
+    font-size:1rem;
+    color:var(--accent-2);
+  }
+  .toc-search{
+    display:flex;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .toc-search input{
+    flex:1;
+    padding:8px 10px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:#fff;
+  }
+  .toc-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    font-size:0.95rem;
+  }
+  .toc-list li{
+    margin:6px 0;
+  }
+  .toc-list a{
+    color:#0b4f4b;
+    text-decoration:none;
+  }
+  .toc-list a.small{font-size:0.9rem;color:var(--muted)}
+
+  /* Content */
+  article.guide{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:28px;
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(14,20,24,0.04);
+  }
+
+  article.guide h1{
+    margin:0 0 6px;
+    font-size:1.8rem;
+    color:var(--accent-2);
+  }
+  article.guide p.lead{
+    margin:0 0 16px;
+    color:var(--muted);
+  }
+
+  #close-guide {
+    display: block;
+    margin: 60px auto 20px;
+    background: #005f73;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  #close-guide:hover {
+    background: #0a9396;
+  }
+
+  /* Headings and text */
+  article.guide h2{margin-top:1.2rem;font-size:1.25rem;color:#113f3d}
+  article.guide h3{margin-top:1rem;font-size:1.05rem;color:#154e4b}
+  article.guide p{margin:0.6rem 0;line-height:1.6}
+  article.guide ul, article.guide ol{margin:0.4rem 0 0.8rem 1.2rem}
+  article.guide pre{
+    background:#0f1720;color:#e6eef6;padding:12px;border-radius:8px;overflow:auto;font-family:var(--mono);
+    margin:0.6rem 0;
+  }
+  article.guide code{background:#f3f5f6;padding:0.15rem 0.38rem;border-radius:6px;font-family:var(--mono)}
+  article.guide hr{border:none;height:1px;background:var(--border);margin:18px 0}
+
+  /* Highlight boxes */
+  .highlight-box {
+    background: #f0f9ff;
+    border-left: 4px solid var(--reef-blue);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  
+  .rainforest-box {
+    background: #f1f8e9;
+    border-left: 4px solid var(--rainforest-green);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  table{
+    width:100%;border-collapse:collapse;margin:0.6rem 0;
+  }
+  th, td{border:1px solid var(--border);padding:8px;text-align:left;font-size:0.95rem}
+
+  /* Small helpers & footer */
+  .meta{
+    display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:0.95rem
+  }
+  .small{font-size:0.95rem;color:var(--muted)}
+  .kbd{background:#f3f4f6;border:1px solid var(--border);padding:3px 7px;border-radius:6px;font-family:var(--mono);font-size:0.9rem}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr; padding:0}
+    nav.toc{position:relative;height:auto;order:2}
+    article.guide{order:1}
+  }
+
+  /* Print */
+  @media print{
+    body{padding:0;background:white}
+    nav.toc, .toc-search{display:none}
+    .wrap{max-width:100%}
+    article.guide{box-shadow:none;border:none;padding:0}
+  }
+
+  /* anchor highlight */
+  :target { outline: 4px solid rgba(45,125,112,0.12); border-radius:6px; padding:2px }
+</style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+
+      <div class="toc-search" role="search">
+        <input id="tocFilter" type="search" placeholder="Filter contents or search headings" aria-label="Filter contents">
+        <button id="toggleToc" title="Toggle compact view" aria-label="Toggle compact view">☰</button>
+      </div>
+
+      <ul id="tocList" class="toc-list" aria-hidden="false">
+        <!-- JS will populate -->
+      </ul>
+
+      <div style="margin-top:12px" class="small">
+        <div>Tip: click any item to jump to that section.</div>
+        <div style="margin-top:8px">Printable view: use your browser print (Ctrl/Cmd+P).</div>
+      </div>
+    </nav>
+
+    <article class="guide" id="guide" tabindex="0">
+      <h1 id="ecoquest-queensland">EcoQuest: Queensland Conservation</h1>
+      <p class="lead"><strong>User Guide</strong></p>
+
+      <div class="highlight-box">
+        <p><strong>Welcome to EcoQuest: Queensland!</strong> In this educational simulation game, you are tasked with protecting Queensland's incredible biodiversity, from the Great Barrier Reef to ancient rainforests. Manage resources, make impactful decisions, and learn about Australia's Sunshine State's unique wildlife, habitats, and conservation challenges.</p>
+      </div>
+
+      <hr>
+
+      <h2 id="table-of-contents">Table of Contents</h2>
+      <ol>
+        <li><a href="#getting-started">Getting Started</a></li>
+        <li><a href="#game-interface-overview">Game Interface Overview</a></li>
+        <li><a href="#core-concepts">Core Concepts</a>
+          <ul>
+            <li><a href="#ecosystem-data">Ecosystem Data</a></li>
+            <li><a href="#queensland-locations">Queensland Locations</a></li>
+            <li><a href="#wildlife">Queensland Wildlife</a></li>
+            <li><a href="#projects">Conservation Projects</a></li>
+            <li><a href="#actions-choices">Actions (Choices)</a></li>
+          </ul>
+        </li>
+        <li><a href="#gameplay-flow">Gameplay Flow</a>
+          <ul>
+            <li><a href="#making-choices">Making Choices</a></li>
+            <li><a href="#exploring-new-locations">Exploring Queensland</a></li>
+            <li><a href="#managing-resources">Managing Resources</a></li>
+          </ul>
+        </li>
+        <li><a href="#special-features">Special Features</a>
+          <ul>
+            <li><a href="#achievements">Queensland Achievements</a></li>
+            <li><a href="#npc-team">Queensland Expert Team</a></li>
+            <li><a href="#policies">Queensland Policies</a></li>
+            <li><a href="#climate-events">Queensland Climate Events</a></li>
+            <li><a href="#challenge-modes">Challenge Modes</a></li>
+            <li><a href="#map-integration">Queensland Map</a></li>
+          </ul>
+        </li>
+        <li><a href="#tips-and-strategies">Tips and Strategies</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#troubleshooting--faq">Troubleshooting &amp; FAQ</a></li>
+      </ol>
+
+      <hr>
+
+      <h2 id="getting-started">Getting Started</h2>
+      <ol>
+        <li><strong>Open the Game:</strong><br>The game runs in your browser. Open the <span class="kbd">index.html</span> file or visit the provided site.</li>
+        <li><strong>Choose Your Mode:</strong><br>Select between Solo Conservationist or Team Leader mode. Team mode allows you to recruit Queensland specialists for enhanced conservation efforts.</li>
+        <li><strong>Introduction:</strong><br>You'll start your adventure in the Daintree Rainforest, the oldest tropical rainforest on Earth, home to the endangered Southern Cassowary.</li>
+        <li><strong>Tutorial:</strong><br>The game includes a step-by-step tutorial highlighting core gameplay elements and Queensland conservation priorities.</li>
+      </ol>
+
+      <h2 id="game-interface-overview">Game Interface Overview</h2>
+      <ul>
+        <li><strong>Main Area:</strong> The central panel displays the story log, current choices, and key events in Queensland.</li>
+        <li><strong>Queensland Dashboard:</strong> Track ecosystem health, biodiversity, water quality, budget, reputation, volunteers, temperature, rainfall, and cyclone count.</li>
+        <li><strong>Queensland Map:</strong> Visualises your current location and lets you navigate between different Queensland ecosystems.</li>
+        <li><strong>Achievements &amp; Log:</strong> View unlocked Queensland achievements, notifications, and educational facts about the state.</li>
+        <li><strong>Action Buttons:</strong> Choices for your next action, such as exploring, reef restoration, rainforest planting, or starting a conservation project.</li>
+      </ul>
+
+      <div class="rainforest-box">
+        <h3 id="queensland-unique-features">Queensland's Unique Features</h3>
+        <p>Queensland has five World Heritage areas: Great Barrier Reef, Wet Tropics, Gondwana Rainforests, Fraser Island, and Riversleigh. Your conservation efforts will span these incredible ecosystems.</p>
+      </div>
+
+      <h2 id="core-concepts">Core Concepts</h2>
+
+      <h3 id="ecosystem-data">Ecosystem Data</h3>
+      <ul>
+        <li><strong>Ecosystem Health:</strong> Overall quality of the environment in your current Queensland location.</li>
+        <li><strong>Biodiversity Index:</strong> Diversity of animal and plant species present - Queensland has Australia's highest biodiversity.</li>
+        <li><strong>Water Quality:</strong> Critical for the Great Barrier Reef and Queensland's waterways.</li>
+        <li><strong>Budget:</strong> Funds available for Queensland conservation projects and actions.</li>
+        <li><strong>Reputation:</strong> Public support and respect for your Queensland conservation efforts.</li>
+        <li><strong>Volunteers:</strong> Queensland helpers that boost your effectiveness.</li>
+        <li><strong>Temperature, Rainfall, CO₂:</strong> Environmental variables affected by your actions and climate events.</li>
+        <li><strong>Reef Projects Completed:</strong> Track your progress on Great Barrier Reef conservation.</li>
+        <li><strong>Rainforest Protected:</strong> Track hectares of ancient rainforest you've protected.</li>
+      </ul>
+
+      <h3 id="queensland-locations">Queensland Locations</h3>
+      <p>You'll visit and protect iconic regions across the state, including:</p>
+      <ul>
+        <li><strong>Great Barrier Reef</strong> (coral reef system) - World's largest coral reef</li>
+        <li><strong>Daintree Rainforest</strong> (tropical rainforest) - Oldest surviving rainforest</li>
+        <li><strong>K'gari (Fraser Island)</strong> (sand island) - World's largest sand island</li>
+        <li><strong>Channel Country</strong> (arid region) - Ephemeral river systems</li>
+        <li><strong>Whitsunday Islands</strong> (marine coastal) - Coral reefs and islands</li>
+        <li><strong>Bunya Mountains</strong> (mountain) - Ancient bunya pine forests</li>
+        <li><strong>Mackay Coastal Wetlands</strong> (mangrove) - Important migratory bird habitats</li>
+      </ul>
+      <p>Each location has unique species, threats, and conservation projects specific to Queensland's ecosystems.</p>
+
+      <h3 id="wildlife">Queensland Wildlife</h3>
+      <p>Observe, protect, and learn about Queensland's unique species, including:</p>
+      <ul>
+        <li><strong>Southern Cassowary</strong> (endangered, Wet Tropics)</li>
+        <li><strong>Koala</strong> (vulnerable, eucalypt forests)</li>
+        <li><strong>Lumholtz's Tree-kangaroo</strong> (unique to Queensland)</li>
+        <li><strong>Estuarine Crocodile</strong> (protected, mangroves)</li>
+        <li><strong>Dugong</strong> (vulnerable, seagrass beds)</li>
+        <li><strong>Loggerhead Turtle</strong> (endangered, coral beaches)</li>
+        <li><strong>Greater Bilby</strong> (vulnerable, arid regions)</li>
+        <li><strong>Regent Honeyeater</strong> (endangered, woodlands)</li>
+        <li><strong>Bridled Nail-tail Wallaby</strong> (endangered, scrublands)</li>
+        <li><strong>And more unique Queensland species!</strong></li>
+      </ul>
+      <p>Each species contributes to ecosystem indicators and reveals Queensland's incredible biodiversity.</p>
+
+      <h3 id="projects">Conservation Projects</h3>
+      <p>Each Queensland location features several major conservation projects:</p>
+      <ul>
+        <li><strong>Great Barrier Reef:</strong> Coral restoration, Crown-of-Thorns control, water quality improvement</li>
+        <li><strong>Daintree Rainforest:</strong> Cassowary habitat corridors, rainforest restoration, invasive species management</li>
+        <li><strong>Fraser Island:</strong> Dingo conservation, dune stabilization, perched lake protection</li>
+        <li><strong>Channel Country:</strong> Bilby recovery, waterhole restoration, sustainable pasture management</li>
+        <li><strong>Whitsundays:</strong> Eco-mooring installation, turtle monitoring, coral nursery establishment</li>
+        <li><strong>Bunya Mountains:</strong> Bunya pine conservation, invasive weed control, wildlife corridors</li>
+        <li><strong>Mackay Wetlands:</strong> Mangrove restoration, natural water filtration, migratory bird habitat</li>
+      </ul>
+      <p>Completing projects yields large benefits and unlocks Queensland-specific achievements.</p>
+
+      <h3 id="actions-choices">Actions (Choices)</h3>
+      <p>At each turn, you'll select from available Queensland conservation actions:</p>
+      <ul>
+        <li>Planting native shrubs or trees</li>
+        <li>Removing invasive species (lantana, etc.)</li>
+        <li>Observing Queensland wildlife</li>
+        <li>Exploring new Queensland areas</li>
+        <li>Restoring coral on the Great Barrier Reef</li>
+        <li>Restoring Queensland rainforest</li>
+        <li>Running specific conservation projects</li>
+        <li>Organising fundraisers for Queensland conservation</li>
+        <li>Recruiting Queensland volunteers</li>
+        <li>Enacting Queensland-specific policies</li>
+        <li>Responding to Queensland climate events</li>
+        <li>Monitoring reef or coastal health</li>
+      </ul>
+      <p>Actions cost time, and often money, and impact multiple ecosystem metrics relevant to Queensland.</p>
+
+      <h2 id="gameplay-flow">Gameplay Flow</h2>
+
+      <h3 id="making-choices">Making Choices</h3>
+      <ul>
+        <li><strong>Available Choices:</strong> Choose from a dynamic set of possible actions based on your current Queensland location, resources, and progress.</li>
+        <li><strong>Project Priority:</strong> If location-specific conservation projects are available and affordable, they are prioritised in the action list.</li>
+        <li><strong>Action Effects:</strong> Each choice affects one or more ecosystem variables, and may trigger story log events, achievements, or Queensland educational facts.</li>
+        <li><strong>Queensland Seasons:</strong> The game follows Queensland's climate patterns with wet and dry seasons affecting restoration efforts.</li>
+      </ul>
+
+      <h3 id="exploring-new-locations">Exploring Queensland</h3>
+      <ul>
+        <li>Use "Explore" to discover new Queensland conservation sites.</li>
+        <li>Each new area has unique restoration potential, species, and threats specific to Queensland.</li>
+        <li>Visiting all Queensland locations is required for the "Queensland Explorer" achievement.</li>
+        <li>Different biomes (coral_reef, tropical_rainforest, mangrove, sand_island, etc.) support different wildlife species.</li>
+      </ul>
+
+      <h3 id="managing-resources">Managing Resources</h3>
+      <ul>
+        <li><strong>Budget:</strong> Earn funds via Queensland fundraisers, research grants, and volunteer efforts. Spend wisely on impactful Queensland conservation projects. Maximum budget is $8,500.</li>
+        <li><strong>Volunteers:</strong> Recruit Queenslanders to boost resource gathering and provide passive benefits to conservation efforts.</li>
+        <li><strong>Reputation:</strong> Improved by successful conservation and educational outreach; unlocks new Queensland conservation opportunities.</li>
+        <li><strong>Time:</strong> The game advances in days, with Queensland seasons affecting restoration rates and climate change effects accumulating.</li>
+        <li><strong>Specialist Team:</strong> In Team mode, hire Queensland experts (marine biologists, rainforest ecologists, indigenous rangers) for enhanced conservation results.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h3>Great Barrier Reef Focus</h3>
+        <p>The Great Barrier Reef is the world's largest coral reef system. Your conservation actions here are critical for protecting this UNESCO World Heritage site from coral bleaching, crown-of-thorns starfish outbreaks, and water quality issues.</p>
+      </div>
+
+      <h2 id="special-features">Special Features</h2>
+
+      <h3 id="achievements">Queensland Achievements</h3>
+      <p>Earn Queensland-specific achievements by reaching conservation milestones:</p>
+      <ul>
+        <li><strong>First Tree Planted</strong> - Plant your first native tree</li>
+        <li><strong>Wildlife Observer</strong> - Observe 5 different Queensland species</li>
+        <li><strong>Ecosystem Steward</strong> - Reach 75% ecosystem health</li>
+        <li><strong>Queensland Explorer</strong> - Discover all Queensland locations</li>
+        <li><strong>Water Guardian</strong> - Achieve 80% water quality</li>
+        <li><strong>Carbon Champion</strong> - Sequester 100 tons of carbon</li>
+        <li><strong>Community Leader</strong> - Recruit 10 volunteers</li>
+        <li><strong>Reef Protector</strong> - Complete 3 reef conservation projects</li>
+        <li><strong>Rainforest Guardian</strong> - Protect 5 hectares of rainforest</li>
+        <li><strong>Master Conservationist</strong> - Unlock all Queensland achievements</li>
+      </ul>
+
+      <h3 id="npc-team">Queensland Expert Team</h3>
+      <p>In Team Leader mode, recruit Queensland specialists:</p>
+      <ul>
+        <li><strong>Marine Biologist</strong> - Specializes in reef restoration and coral health</li>
+        <li><strong>Rainforest Ecologist</strong> - Expertise in biodiversity and habitat restoration</li>
+        <li><strong>Indigenous Ranger</strong> - Traditional knowledge and fire management</li>
+        <li><strong>Wildlife Veterinarian</strong> - Animal rescue and health monitoring</li>
+      </ul>
+      <p>Each provides unique bonuses to Queensland conservation efforts and resource gains.</p>
+
+      <h3 id="policies">Queensland Policies</h3>
+      <p>Enact Queensland-specific policies:</p>
+      <ul>
+        <li><strong>Reef Protection Policy</strong> - Reduces agricultural runoff</li>
+        <li><strong>Land Clearing Restrictions</strong> - Reduces habitat loss</li>
+        <li><strong>Renewable Energy Incentives</strong> - Lowers carbon footprint</li>
+        <li><strong>Water Management Reform</strong> - Improves river health</li>
+        <li><strong>Sustainable Tourism Standards</strong> - Reduces environmental impacts</li>
+        <li><strong>Indigenous Conservation Partnerships</strong> - Integrates traditional knowledge</li>
+      </ul>
+      <p>Policies have both immediate and ongoing effects on budget, ecosystem health, biodiversity, and public support in Queensland.</p>
+
+      <h3 id="climate-events">Queensland Climate Events</h3>
+      <p>Random Queensland climate events periodically impact ecosystems:</p>
+      <ul>
+        <li><strong>Tropical Cyclones</strong> - Widespread damage to coastal ecosystems</li>
+        <li><strong>Coral Bleaching Events</strong> - Rising sea temperatures affect reefs</li>
+        <li><strong>Severe Droughts</strong> - Reduce water availability</li>
+        <li><strong>Monsoon Flooding</strong> - Causes erosion but distributes nutrients</li>
+        <li><strong>Heat Waves</strong> - Increase evaporation and stress wildlife</li>
+      </ul>
+      <p>Build resilience with climate mitigation actions specific to Queensland's climate challenges.</p>
+
+      <h3 id="challenge-modes">Challenge Modes</h3>
+      <ul>
+        <li><strong>Standard Mode:</strong> Balanced Queensland conservation gameplay.</li>
+        <li><strong>Time Attack:</strong> Restore Queensland's ecosystems within a set number of days.</li>
+        <li><strong>Budget Restricted:</strong> Higher costs and limited funding for Queensland projects.</li>
+        <li><strong>Climate Crisis:</strong> More frequent and severe Queensland climate events including increased cyclones.</li>
+      </ul>
+
+      <h3 id="map-integration">Queensland Map</h3>
+      <p>Visualise your progress and location on an interactive map of Queensland. Each conservation site is marked with accurate coordinates; click to travel between locations and view information about each ecosystem.</p>
+
+      <div class="rainforest-box">
+        <h3>Daintree Rainforest Focus</h3>
+        <p>The Daintree Rainforest is estimated to be over 180 million years old, making it the oldest continuously surviving tropical rainforest on Earth. Protecting this ecosystem is crucial for species like the Southern Cassowary and Lumholtz's Tree-kangaroo found nowhere else.</p>
+      </div>
+
+      <h2 id="tips-and-strategies">Tips and Strategies for Queensland Conservation</h2>
+      <ul>
+        <li><strong>Prioritise high-impact projects</strong> early, especially reef and rainforest restoration.</li>
+        <li><strong>Recruit Queensland volunteers and specialists</strong> for passive and active benefits across different ecosystems.</li>
+        <li><strong>Maintain balanced focus</strong> on ecosystem health, biodiversity, and water quality - all critical for Queensland.</li>
+        <li><strong>Use fundraisers and research grants</strong> to maintain adequate funding for Queensland's larger-scale conservation needs.</li>
+        <li><strong>Monitor Queensland climate events</strong> and enact policies to mitigate cyclone and bleaching impacts.</li>
+        <li><strong>Explore all Queensland locations</strong> to unlock more projects and understand the state's biodiversity.</li>
+        <li><strong>Read Queensland facts</strong> and achievement notifications to learn about real-world conservation in the state.</li>
+        <li><strong>Pay attention to seasonal changes</strong> - Queensland's wet and dry seasons affect ecosystem recovery differently.</li>
+        <li><strong>Balance immediate actions</strong> with long-term strategic planning for Queensland's diverse ecosystems.</li>
+        <li><strong>Track reef and rainforest metrics</strong> separately to ensure comprehensive Queensland conservation.</li>
+      </ul>
+
+      <h2 id="glossary">Glossary of Queensland Conservation Terms</h2>
+      <dl>
+        <dt><strong>Ecosystem Health</strong></dt>
+        <dd>Composite measure of Queensland's environmental state across different habitats.</dd>
+
+        <dt><strong>Biodiversity Index</strong></dt>
+        <dd>Number and variety of living species - Queensland has Australia's highest.</dd>
+
+        <dt><strong>Coral Bleaching</strong></dt>
+        <dd>Stress response where corals expel symbiotic algae due to temperature changes.</dd>
+
+        <dt><strong>Mangrove Restoration</strong></dt>
+        <dd>Replanting coastal mangroves that protect shorelines and provide nursery habitats.</dd>
+
+        <dt><strong>Ephemeral Rivers</strong></dt>
+        <dd>Temporary river systems in Channel Country that flow only after rain.</dd>
+
+        <dt><strong>Perched Lakes</strong></dt>
+        <dd>Unique freshwater lakes on Fraser Island that sit above the water table.</dd>
+
+        <dt><strong>Cassowary Corridors</strong></dt>
+        <dd>Protected pathways connecting fragmented rainforest habitats for endangered cassowaries.</dd>
+
+        <dt><strong>Bunya Pine</strong></dt>
+        <dd>Ancient conifer species in Bunya Mountains, culturally significant to Indigenous Australians.</dd>
+
+        <dt><strong>Seagrass Beds</strong></dt>
+        <dd>Underwater meadows critical for dugongs and marine biodiversity.</dd>
+
+        <dt><strong>Wet Tropics</strong></dt>
+        <dd>Queensland's tropical rainforest region, a UNESCO World Heritage area.</dd>
+      </dl>
+
+      <h2 id="troubleshooting--faq">Troubleshooting &amp; FAQ</h2>
+
+      <h3>Q: I ran out of budget for Queensland conservation!</h3>
+      <p>A: Organise Queensland fundraisers, apply for research grants, or recruit volunteers to boost funds. Fundraisers have a 5-day cooldown period, so plan ahead. Maximum budget is $8,500.</p>
+
+      <h3>Q: How do I win EcoQuest: Queensland?</h3>
+      <p>A: There's no single "win" state; aim for maximum ecosystem health, biodiversity, water quality, and to unlock all Queensland achievements. The game ends when you choose "End Adventure" or complete challenge mode objectives. Consider yourself successful when you've made significant progress across Queensland's diverse ecosystems.</p>
+
+      <h3>Q: Why are some choices unavailable in my Queensland location?</h3>
+      <p>A: Choices depend on your resources, specific Queensland location, and progress. Some actions are location-specific (e.g., reef restoration only at reef locations). Earn more budget or reputation to unlock more options.</p>
+
+      <h3>Q: What happens in Time Attack mode if I run out of time?</h3>
+      <p>A: If you don't reach the ecosystem health threshold by the deadline, the challenge ends in failure. Focus on high-impact projects and efficient resource management.</p>
+
+      <h3>Q: Can I lose EcoQuest: Queensland?</h3>
+      <p>A: While there's no traditional "game over," mismanagement or severe climate events (like repeated cyclones or bleaching events) can make ecosystem recovery very difficult. In challenge modes, you can fail to meet objectives.</p>
+
+      <h3>Q: Where can I find more information about Queensland's ecosystems?</h3>
+      <p>A: Watch for "Queensland Fact" popups in the story log for real-world knowledge about the state's diverse environments! The game includes facts about all five Queensland World Heritage areas.</p>
+
+      <h3>Q: How do Queensland seasons affect gameplay?</h3>
+      <p>A: Queensland seasons (summer, autumn, winter, spring) change every 30 days and affect temperature, rainfall, and ecosystem recovery rates. Wet seasons generally provide better conditions for restoration but may bring flooding.</p>
+
+      <h3>Q: What's the maximum budget I can have?</h3>
+      <p>A: The budget cap is $8,500 (increased from Victoria's $7,500 to account for Queensland's larger scale). Once reached, fundraising options will be disabled until you spend some funds.</p>
+
+      <h3>Q: How are cyclones different from other climate events?</h3>
+      <p>A: Cyclones are specific to Queensland's coastal regions and cause more severe damage to infrastructure and ecosystems. They're more likely during certain seasons and in Climate Crisis challenge mode.</p>
+
+      <h3>Q: Can I protect both reefs and rainforests equally?</h3>
+      <p>A: Yes! The game tracks both "Reef Projects Completed" and "Rainforest Protected" metrics. A balanced approach across Queensland's ecosystems is encouraged for the "Master Conservationist" achievement.</p>
+
+      <hr>
+
+      <h2 id="contact-credits">Contact &amp; Credits</h2>
+      <p><strong>EcoQuest: Queensland</strong> is an educational conservation simulation designed to raise awareness about protecting Queensland's incredible biodiversity across its five World Heritage areas and diverse ecosystems.</p>
+
+      <p>This Queensland adaptation builds upon the original EcoQuest framework to focus on the unique conservation challenges and opportunities in Australia's Sunshine State.</p>
+
+      <p class="meta">Enjoy your Queensland conservation adventure, and good luck protecting the Great Barrier Reef, ancient rainforests, and unique wildlife of this incredible state!</p>
+
+      <!-- Close button placed inside the article so it prints with the guide -->
+      <button id="close-guide" onclick="closeGuide()">Close Queensland user guide</button>
+    </article>
+  </div>
+
+<script>
+// expose a global close function so the onclick works
+window.closeGuide = function () {
+  window.close(); // close the tab
+};
+
+  // Build ToC from headings
+  (function(){
+    const tocList = document.getElementById('tocList');
+    const headings = document.querySelectorAll('article.guide h1, article.guide h2, article.guide h3');
+    const frag = document.createDocumentFragment();
+
+    headings.forEach(h => {
+      // ensure each heading has an id
+      if (!h.id) {
+        h.id = h.textContent.trim().toLowerCase().replace(/[^\w]+/g, '-');
+      }
+      // create entry
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + encodeURIComponent(h.id);
+      a.textContent = h.textContent;
+      // smaller links for h3
+      if (h.tagName.toLowerCase() === 'h3') a.className = 'small';
+      a.addEventListener('click', function(e){
+        // smooth scroll and focus
+        e.preventDefault();
+        const target = document.getElementById(h.id);
+        if (target) {
+          history.replaceState(null, '', '#' + encodeURIComponent(h.id));
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          target.focus({preventScroll:true});
+        }
+      });
+      li.appendChild(a);
+      frag.appendChild(li);
+    });
+
+    tocList.appendChild(frag);
+
+    // Filter / search
+    const filter = document.getElementById('tocFilter');
+    filter.addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      Array.from(tocList.children).forEach(li => {
+        const t = li.textContent.toLowerCase();
+        li.style.display = q === '' || t.includes(q) ? '' : 'none';
+      });
+    });
+
+    // Toggle compact (example: collapse h3 entries)
+    const toggle = document.getElementById('toggleToc');
+    let compact = false;
+    toggle.addEventListener('click', () => {
+      compact = !compact;
+      Array.from(tocList.children).forEach(li => {
+        const a = li.querySelector('a');
+        if (a && a.classList.contains('small')) {
+          li.style.display = compact ? 'none' : '';
+        }
+      });
+      toggle.textContent = compact ? '☷' : '☰';
+    });
+
+    // If page loads with hash, smooth scroll to it
+    window.addEventListener('load', () => {
+      if (location.hash) {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const el = document.getElementById(id);
+        if (el) setTimeout(()=> el.scrollIntoView({behavior:'smooth'}), 120);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
