@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EcoQuest: Australian Capital Territory — User Guide</title>
+
+<style>
+  :root{
+    --bg: #f7faf9;
+    --card: #ffffff;
+    --muted: #58606a;
+    --accent: #1f7a74;
+    --accent-2: #2b7a78;
+    --border: #e6e9eb;
+    --maxw: 1150px; /* increased width */
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color:#112;
+    background:linear-gradient(180deg,var(--bg),#f2f5f6);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:var(--maxw);
+    display:grid;
+    grid-template-columns: 300px 1fr; /* wider sidebar so main column is roomier */
+    gap:20px;
+    align-items:start;
+  }
+
+  /* Sidebar / ToC */
+  nav.toc{
+    position:sticky;
+    top:28px;
+    height:calc(100vh - 56px);
+    overflow:auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.8));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:0 6px 18px rgba(16,24,32,0.06);
+  }
+  nav.toc h2{
+    margin:0 0 0.5rem;
+    font-size:1rem;
+    color:var(--accent-2);
+  }
+  .toc-search{
+    display:flex;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .toc-search input{
+    flex:1;
+    padding:8px 10px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:#fff;
+  }
+  .toc-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    font-size:0.95rem;
+  }
+  .toc-list li{
+    margin:6px 0;
+  }
+  .toc-list a{
+    color:#0b4f4b;
+    text-decoration:none;
+  }
+  .toc-list a.small{font-size:0.9rem;color:var(--muted)}
+
+  /* Content */
+  article.guide{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:28px;
+    border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(14,20,24,0.04);
+  }
+
+  article.guide h1{
+    margin:0 0 6px;
+    font-size:1.8rem;
+    color:var(--accent-2);
+  }
+  article.guide p.lead{
+    margin:0 0 16px;
+    color:var(--muted);
+  }
+
+  #close-guide {
+    display: block;
+    margin: 60px auto 20px;
+    background: #005f73;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  #close-guide:hover {
+    background: #0a9396;
+  }
+
+  /* Headings and text */
+  article.guide h2{margin-top:1.2rem;font-size:1.25rem;color:#113f3d}
+  article.guide h3{margin-top:1rem;font-size:1.05rem;color:#154e4b}
+  article.guide p{margin:0.6rem 0;line-height:1.6}
+  article.guide ul, article.guide ol{margin:0.4rem 0 0.8rem 1.2rem}
+  article.guide pre{
+    background:#0f1720;color:#e6eef6;padding:12px;border-radius:8px;overflow:auto;font-family:var(--mono);
+    margin:0.6rem 0;
+  }
+  article.guide code{background:#f3f5f6;padding:0.15rem 0.38rem;border-radius:6px;font-family:var(--mono)}
+  article.guide hr{border:none;height:1px;background:var(--border);margin:18px 0}
+
+  table{
+    width:100%;border-collapse:collapse;margin:0.6rem 0;
+  }
+  th, td{border:1px solid var(--border);padding:8px;text-align:left;font-size:0.95rem}
+
+  /* Small helpers & footer */
+  .meta{
+    display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:0.95rem
+  }
+  .small{font-size:0.95rem;color:var(--muted)}
+  .kbd{background:#f3f4f6;border:1px solid var(--border);padding:3px 7px;border-radius:6px;font-family:var(--mono);font-size:0.9rem}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr; padding:0}
+    nav.toc{position:relative;height:auto;order:2}
+    article.guide{order:1}
+  }
+
+  /* Print */
+  @media print{
+    body{padding:0;background:white}
+    nav.toc, .toc-search{display:none}
+    .wrap{max-width:100%}
+    article.guide{box-shadow:none;border:none;padding:0}
+  }
+
+  /* anchor highlight */
+  :target { outline: 4px solid rgba(45,125,112,0.12); border-radius:6px; padding:2px }
+</style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+
+      <div class="toc-search" role="search">
+        <input id="tocFilter" type="search" placeholder="Filter contents or search headings" aria-label="Filter contents">
+        <button id="toggleToc" title="Toggle compact view" aria-label="Toggle compact view">☰</button>
+      </div>
+
+      <ul id="tocList" class="toc-list" aria-hidden="false">
+        <!-- JS will populate -->
+      </ul>
+
+      <div style="margin-top:12px" class="small">
+        <div>Tip: click any item to jump to that section.</div>
+        <div style="margin-top:8px">Printable view: use your browser print (Ctrl/Cmd+P).</div>
+      </div>
+    </nav>
+
+    <article class="guide" id="guide" tabindex="0">
+      <h1 id="ecoquest-australian-capital-territory">EcoQuest: Australian Capital Territory Conservation</h1>
+      <p class="lead"><strong>User Guide</strong></p>
+
+      <p>Welcome to EcoQuest: Australian Capital Territory! In this educational simulation game, you are tasked with restoring balance to the ACT's unique ecosystems. Manage resources, make impactful decisions, and learn about the territory's wildlife, habitats, and conservation challenges.</p>
+
+      <hr>
+
+      <h2 id="table-of-contents">Table of Contents</h2>
+      <ol>
+        <li><a href="#getting-started">Getting Started</a></li>
+        <li><a href="#game-interface-overview">Game Interface Overview</a></li>
+        <li><a href="#core-concepts">Core Concepts</a>
+          <ul>
+            <li><a href="#ecosystem-data">Ecosystem Data</a></li>
+            <li><a href="#act-locations">ACT Locations</a></li>
+            <li><a href="#wildlife">Wildlife</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#actions-choices">Actions (Choices)</a></li>
+          </ul>
+        </li>
+        <li><a href="#gameplay-flow">Gameplay Flow</a>
+          <ul>
+            <li><a href="#making-choices">Making Choices</a></li>
+            <li><a href="#exploring-new-locations">Exploring New Locations</a></li>
+            <li><a href="#managing-resources">Managing Resources</a></li>
+          </ul>
+        </li>
+        <li><a href="#special-features">Special Features</a>
+          <ul>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#npc-team">NPC Team</a></li>
+            <li><a href="#policies">Policies</a></li>
+            <li><a href="#climate-events">Climate Events</a></li>
+            <li><a href="#challenge-modes">Challenge Modes</a></li>
+            <li><a href="#map-integration">Map Integration</a></li>
+          </ul>
+        </li>
+        <li><a href="#tips-and-strategies">Tips and Strategies</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#troubleshooting--faq">Troubleshooting &amp; FAQ</a></li>
+      </ol>
+
+      <hr>
+
+      <h2 id="getting-started">Getting Started</h2>
+      <ol>
+        <li><strong>Open the Game:</strong><br>The game runs in your browser. Open the <span class="kbd">index.html</span> file or visit the provided site.</li>
+        <li><strong>Introduction:</strong><br>You'll see a welcome message and the first steps of your adventure in Namadgi National Park.</li>
+        <li><strong>Tutorial:</strong><br>The game starts with a step-by-step tutorial highlighting core gameplay elements.</li>
+        <li><strong>Game Mode Selection:</strong><br>Choose between Solo Explorer or Team Leader mode to begin your conservation journey.</li>
+      </ol>
+
+      <h2 id="game-interface-overview">Game Interface Overview</h2>
+      <ul>
+        <li><strong>Main Area:</strong> The central panel displays the story log, current choices, and key events.</li>
+        <li><strong>Status/Dashboard:</strong> Track your ecosystem health, biodiversity, water quality, budget, reputation, volunteers, temperature, rainfall, and more.</li>
+        <li><strong>Map:</strong> Visualises your current location and lets you navigate to different ACT habitats.</li>
+        <li><strong>Achievements &amp; Log:</strong> View unlocked achievements, notifications, and ACT facts.</li>
+        <li><strong>Action Buttons:</strong> Choices for your next action, such as exploring, planting, or starting a project.</li>
+        <li><strong>Settings &amp; Charts:</strong> Access game settings, view progress charts, and toggle climate data visualization.</li>
+      </ul>
+
+      <h2 id="core-concepts">Core Concepts</h2>
+
+      <h3 id="ecosystem-data">Ecosystem Data</h3>
+      <ul>
+        <li><strong>Ecosystem Health:</strong> Overall quality of the environment in your current area (0-100%).</li>
+        <li><strong>Biodiversity Index:</strong> Diversity of animal and plant species present (0-100%).</li>
+        <li><strong>Water Quality:</strong> Health of rivers, lakes, and waterways (0-100%).</li>
+        <li><strong>Budget:</strong> Funds available for projects and actions (capped at $7,500).</li>
+        <li><strong>Reputation:</strong> Public support and respect for your efforts (affects volunteer recruitment and fundraising).</li>
+        <li><strong>Volunteers:</strong> Helpers that boost your effectiveness and provide passive benefits.</li>
+        <li><strong>Temperature, Rainfall, CO₂:</strong> Environmental variables affected by your actions and climate events.</li>
+        <li><strong>Season:</strong> Changes every 30 days, affecting ecosystem conditions and recovery rates.</li>
+      </ul>
+
+      <h3 id="act-locations">ACT Locations</h3>
+      <p>You'll visit and restore iconic regions across the territory, such as:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Description</th>
+            <th>Key Species</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Namadgi National Park</strong></td>
+            <td>Covers 46% of ACT with alpine landscapes, sub-alpine woodlands, and historic Aboriginal sites</td>
+            <td>Corroboree Frog, Brush-tailed Rock-wallaby, Gang-gang Cockatoo</td>
+          </tr>
+          <tr>
+            <td><strong>Tidbinbilla Nature Reserve</strong></td>
+            <td>Wildlife sanctuary with wetlands, woodlands, and successful species reintroduction programs</td>
+            <td>Eastern Quoll, Platypus, Gang-gang Cockatoo</td>
+          </tr>
+          <tr>
+            <td><strong>Mulligans Flat Woodland Sanctuary</strong></td>
+            <td>World-leading woodland restoration with Australia's largest feral-proof urban sanctuary</td>
+            <td>Eastern Bettong, Superb Parrot, Striped Legless Lizard</td>
+          </tr>
+          <tr>
+            <td><strong>Jerrabomberra Wetlands</strong></td>
+            <td>Urban wetland system supporting migratory birds and endangered grassland species</td>
+            <td>Grassland Earless Dragon, Golden Sun Moth, Superb Parrot</td>
+          </tr>
+          <tr>
+            <td><strong>Black Mountain Nature Reserve</strong></td>
+            <td>Bushland reserve in central Canberra with diverse flora and important scientific institutions</td>
+            <td>Peregrine Falcon, Gang-gang Cockatoo, Superb Parrot</td>
+          </tr>
+          <tr>
+            <td><strong>Cotter River Catchment</strong></td>
+            <td>Primary water source for Canberra with riverine ecosystems and recreational areas</td>
+            <td>Platypus, Murray Cod, Gang-gang Cockatoo</td>
+          </tr>
+          <tr>
+            <td><strong>Goorooyarroo Nature Reserve</strong></td>
+            <td>Grassy woodland connecting Mulligans Flat to other reserves, important for wildlife corridors</td>
+            <td>Superb Parrot, Eastern Bettong, Golden Sun Moth</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="wildlife">Wildlife</h3>
+      <p>Observe, protect, and learn about the ACT's unique and endangered species, including:</p>
+      <ul>
+        <li><strong>Gang-gang Cockatoo</strong> (ACT bird emblem, vulnerable)</li>
+        <li><strong>Grassland Earless Dragon</strong> (endangered, found only in ACT and nearby NSW)</li>
+        <li><strong>Superb Parrot</strong> (vulnerable, woodland specialist)</li>
+        <li><strong>Brush-tailed Rock-wallaby</strong> (endangered, rocky habitat specialist)</li>
+        <li><strong>Southern Corroboree Frog</strong> (critically endangered, alpine bogs)</li>
+        <li><strong>Eastern Bettong</strong> (endangered, reintroduced after local extinction)</li>
+        <li><strong>Platypus</strong> (vulnerable, freshwater rivers)</li>
+        <li><strong>Eastern Quoll</strong> (endangered, reintroduced predator)</li>
+        <li><strong>Pink-tailed Worm-lizard</strong> (vulnerable, rocky grasslands)</li>
+        <li><strong>Golden Sun Moth</strong> (critically endangered, native grasslands)</li>
+        <li><strong>Striped Legless Lizard</strong> (vulnerable, grassland specialist)</li>
+      </ul>
+      <p>Each species contributes to ecosystem indicators and has specific habitat requirements.</p>
+
+      <h3 id="projects">Projects</h3>
+      <p>Each location features several major conservation projects. Completing projects yields large benefits and unlocks achievements:</p>
+      <ul>
+        <li><strong>Namadgi:</strong> Alpine Bog Restoration, Rock-wallaby Recovery, Cultural Burning Program</li>
+        <li><strong>Tidbinbilla:</strong> Eastern Quoll Reintroduction, Predator-proof Fencing, Visitor Education Centre</li>
+        <li><strong>Mulligans Flat:</strong> Bettong Research Program, Woodland Restoration, Community Science Program</li>
+        <li><strong>Jerrabomberra:</strong> Earless Dragon Habitat, Wetland Filtration System, Urban Wildlife Corridors</li>
+      </ul>
+
+      <h3 id="actions-choices">Actions (Choices)</h3>
+      <p>At each turn, you'll select from available actions, such as:</p>
+      <ul>
+        <li>Planting native shrubs or trees</li>
+        <li>Removing invasive species</li>
+        <li>Observing wildlife (chance to discover new species)</li>
+        <li>Exploring new areas</li>
+        <li>Running specific conservation projects</li>
+        <li>Organising fundraisers (5-day cooldown, budget cap at $7,500)</li>
+        <li>Recruiting volunteers</li>
+        <li>Enacting environmental policies</li>
+        <li>Responding to climate events</li>
+        <li>Monitoring wetland health</li>
+        <li>Hiring specialist team members</li>
+        <li>Testing water quality</li>
+      </ul>
+      <p>Actions cost time (days) and often money, and impact multiple ecosystem metrics.</p>
+
+      <h2 id="gameplay-flow">Gameplay Flow</h2>
+
+      <h3 id="making-choices">Making Choices</h3>
+      <ul>
+        <li><strong>Available Choices:</strong> Choose from a dynamic set of possible actions based on your current location, resources, and progress.</li>
+        <li><strong>Project Priority:</strong> If location projects are available and affordable, they are prioritised in the action list.</li>
+        <li><strong>Action Effects:</strong> Each choice affects one or more ecosystem variables, and may trigger story log events, achievements, or ACT facts.</li>
+        <li><strong>Time Progression:</strong> Most actions advance time by 1-2 days. Seasons change every 30 days.</li>
+      </ul>
+
+      <h3 id="exploring-new-locations">Exploring New Locations</h3>
+      <ul>
+        <li>Use "Explore new areas" action to discover new ACT conservation sites.</li>
+        <li>Each new area has unique restoration potential, species, and threats.</li>
+        <li>Visiting all locations is required for the "ACT Explorer" achievement.</li>
+        <li>New locations unlock additional projects and wildlife observation opportunities.</li>
+      </ul>
+
+      <h3 id="managing-resources">Managing Resources</h3>
+      <ul>
+        <li><strong>Budget Management:</strong>
+          <ul>
+            <li>Earn funds via fundraisers, research grants, and volunteer passive income</li>
+            <li>Spend wisely on impactful projects and essential actions</li>
+            <li>Budget cap: $7,500 (fundraising disabled when at max)</li>
+            <li>Fundraisers have a 5-day cooldown period</li>
+          </ul>
+        </li>
+        <li><strong>Volunteer Management:</strong>
+          <ul>
+            <li>Recruit volunteers to boost resource gathering and provide passive benefits</li>
+            <li>Volunteers improve ecosystem health, water quality, and fundraising</li>
+            <li>Higher reputation makes volunteer recruitment easier</li>
+          </ul>
+        </li>
+        <li><strong>Reputation System:</strong>
+          <ul>
+            <li>Improved by successful conservation, educational programs, and community engagement</li>
+            <li>Higher reputation unlocks new opportunities, policies, and team members</li>
+            <li>Affects fundraising effectiveness and volunteer recruitment</li>
+          </ul>
+        </li>
+        <li><strong>Time & Seasons:</strong>
+          <ul>
+            <li>Game advances in days, with seasons changing every 30 days</li>
+            <li>Spring: Better conditions for restoration (+5 health, +3 water quality)</li>
+            <li>Summer: Warmer, drier (-2 water quality, +2 temperature)</li>
+            <li>Autumn: Cooling temperatures (+1 water quality)</li>
+            <li>Winter: Colder, wetter (+2 water quality, +5 rainfall)</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2 id="special-features">Special Features</h2>
+
+      <h3 id="achievements">Achievements</h3>
+      <p>Earned by reaching conservation milestones. Special ACT-specific achievements include:</p>
+      <ul>
+        <li><strong>First Tree Planted:</strong> Plant your first native tree</li>
+        <li><strong>Wildlife Observer:</strong> Observe 5 different ACT species</li>
+        <li><strong>Ecosystem Steward:</strong> Reach 75% ecosystem health</li>
+        <li><strong>ACT Explorer:</strong> Discover all ACT locations</li>
+        <li><strong>Water Guardian:</strong> Achieve 80% water quality</li>
+        <li><strong>Gang-gang Guardian:</strong> Spot the Gang-gang Cockatoo</li>
+        <li><strong>Frog Protector:</strong> Observe the Corroboree Frog</li>
+        <li><strong>Master Conservationist:</strong> Unlock all achievements</li>
+      </ul>
+
+      <h3 id="npc-team">NPC Team</h3>
+      <p>In Team Leader mode, recruit specialists to enhance your conservation efforts:</p>
+      <ul>
+        <li><strong>Dr. Sarah Chen (Botanist):</strong> +1.5x plant restoration efficiency</li>
+        <li><strong>David Wilson (Ecologist):</strong> +1.3x wildlife monitoring efficiency</li>
+        <li><strong>Aunty Violet Sheridan (Ngunnawal Elder):</strong> +1.6x traditional knowledge efficiency</li>
+        <li><strong>Michael Brown (Park Ranger):</strong> +1.2x community management efficiency</li>
+      </ul>
+      <p>Each team member provides unique bonuses and costs budget to hire.</p>
+
+      <h3 id="policies">Policies</h3>
+      <p>Enact environmental policies to create systemic change:</p>
+      <ul>
+        <li><strong>100% Renewable Energy:</strong> Accelerates transition to renewable energy (-25 CO₂)</li>
+        <li><strong>Protected Area Expansion:</strong> Expands nature reserve network (+20 health, +25 biodiversity)</li>
+        <li><strong>Zero Extinction Target:</strong> Protects all threatened species (+25 health, +30 biodiversity)</li>
+        <li><strong>Urban Green Space Policy:</strong> Increases urban biodiversity corridors (+15 biodiversity)</li>
+        <li><strong>Water Sensitive Urban Design:</strong> Improves urban water quality (+25 water quality)</li>
+        <li><strong>Climate Action Plan:</strong> Comprehensive climate change response (-30 CO₂, +15 health)</li>
+      </ul>
+      <p>Policies have both immediate and ongoing effects on budget, ecosystem metrics, and public support.</p>
+
+      <h3 id="climate-events">Climate Events</h3>
+      <p>Random environmental events periodically impact the ecosystem:</p>
+      <ul>
+        <li><strong>Extreme Heat Wave:</strong> High temperatures stress wildlife (-15 health)</li>
+        <li><strong>Bushfire:</strong> Destroys habitat but can renew ecosystems long-term (-30 health)</li>
+        <li><strong>Severe Storm:</strong> Causes erosion and damages infrastructure (-10 health)</li>
+        <li><strong>Drought:</strong> Reduces water availability (-20 health, -25 water quality)</li>
+        <li><strong>Severe Frost:</strong> Damages sensitive plants (-8 health)</li>
+      </ul>
+      <p>Build resilience with climate mitigation actions. Frequency increases in Climate Crisis challenge mode.</p>
+
+      <h3 id="challenge-modes">Challenge Modes</h3>
+      <ul>
+        <li><strong>Standard Mode:</strong> Balanced gameplay with standard economy and event frequency</li>
+        <li><strong>Time Attack:</strong> Restore the ecosystem within 100 days (20% budget bonus)</li>
+        <li><strong>Budget Restricted:</strong> Higher costs (30%) and limited funding (30% less)</li>
+        <li><strong>Climate Crisis:</strong> More frequent (2x) and severe (1.5x) climate events</li>
+      </ul>
+
+      <h3 id="map-integration">Map Integration</h3>
+      <p>Visualise your progress and location on an interactive map of the ACT:</p>
+      <ul>
+        <li>Shows all discovered locations with markers</li>
+        <li>Click on any discovered location to travel there instantly</li>
+        <li>Highlights current location with popup information</li>
+        <li>Includes Canberra marker for geographic reference</li>
+        <li>ACT boundary shown for territorial context</li>
+      </ul>
+
+      <h2 id="tips-and-strategies">Tips and Strategies</h2>
+      <ul>
+        <li><strong>Early Game:</strong> Focus on building reputation through wildlife observation and small restoration actions</li>
+        <li><strong>Budget Management:</strong> Use fundraisers strategically when below $5,000 to maintain cash flow</li>
+        <li><strong>Project Priority:</strong> Complete high-impact projects early for significant ecosystem boosts</li>
+        <li><strong>Volunteer Recruitment:</strong> Recruit volunteers as soon as reputation allows for passive benefits</li>
+        <li><strong>Team Building:</strong> In Team Leader mode, hire specialists early to maximize efficiency bonuses</li>
+        <li><strong>Seasonal Planning:</strong> Schedule planting actions in spring for better establishment rates</li>
+        <li><strong>Location Exploration:</strong> Explore early to unlock more projects and wildlife opportunities</li>
+        <li><strong>Policy Selection:</strong> Choose policies that complement your current ecosystem weaknesses</li>
+        <li><strong>Climate Resilience:</strong> Maintain some budget reserve for climate event responses</li>
+        <li><strong>Achievement Hunting:</strong> Focus on specific achievements for additional reputation and satisfaction</li>
+        <li><strong>Endangered Species:</strong> Prioritize habitats for critically endangered species (Corroboree Frog, Grassland Earless Dragon)</li>
+        <li><strong>Water Quality:</strong> Address water quality early as it affects multiple ecosystem metrics</li>
+      </ul>
+
+      <h2 id="glossary">Glossary</h2>
+      <dl>
+        <dt><strong>Ecosystem Health</strong></dt>
+        <dd>Composite measure of the environment's overall condition and functionality.</dd>
+
+        <dt><strong>Biodiversity Index</strong></dt>
+        <dd>Measure of species richness and evenness in an ecosystem.</dd>
+
+        <dt><strong>Riparian Zone</strong></dt>
+        <dd>Interface between land and a river or stream, critical for water quality and habitat.</dd>
+
+        <dt><strong>Habitat Corridor</strong></dt>
+        <dd>Strip of natural habitat connecting separated areas, allowing wildlife movement.</dd>
+
+        <dt><strong>Invasive Species</strong></dt>
+        <dd>Non-native plants or animals that cause harm to native ecosystems.</dd>
+
+        <dt><strong>Carbon Sequestration</strong></dt>
+        <dd>Natural or artificial process of capturing and storing atmospheric carbon dioxide.</dd>
+
+        <dt><strong>Alpine Environment</strong></dt>
+        <dd>High-altitude ecosystems above the tree line with specialized flora and fauna.</dd>
+
+        <dt><strong>Woodland Sanctuary</strong></dt>
+        <dd>Protected area specifically managed for woodland ecosystem conservation.</dd>
+
+        <dt><strong>Cultural Burning</strong></dt>
+        <dd>Traditional Aboriginal practice of using fire for land management and renewal.</dd>
+
+        <dt><strong>Feral-proof Fencing</strong></dt>
+        <dd>Specialized fencing designed to exclude invasive predators from conservation areas.</dd>
+
+        <dt><strong>Ngunnawal Country</strong></dt>
+        <dd>Traditional lands of the Ngunnawal people, covering the Canberra region and ACT.</dd>
+
+        <dt><strong>Critically Endangered</strong></dt>
+        <dd>Highest risk category for wild species, facing extremely high risk of extinction.</dd>
+      </dl>
+
+      <h2 id="troubleshooting--faq">Troubleshooting &amp; FAQ</h2>
+
+      <h3>Q: I ran out of budget!</h3>
+      <p><strong>A:</strong> Organise fundraisers (5-day cooldown), apply for research grants, or recruit volunteers for passive income. Focus on low-cost actions like wildlife observation while rebuilding funds.</p>
+
+      <h3>Q: How do I win or complete the game?</h3>
+      <p><strong>A:</strong> There's no single "win" state; aim for maximum ecosystem health (100%), biodiversity (100%), water quality (100%), and to unlock all achievements. The game ends when you choose "End Adventure" or complete challenge mode objectives.</p>
+
+      <h3>Q: Why are some choices unavailable or greyed out?</h3>
+      <p><strong>A:</strong> Choices depend on your resources (budget), location, reputation, and progress. Some actions are location-specific (e.g., wetland monitoring only at Jerrabomberra). Earn more budget or reputation to unlock more options.</p>
+
+      <h3>Q: What happens in Time Attack mode if I run out of time?</h3>
+      <p><strong>A:</strong> If you don't reach 80% ecosystem health by day 100, the challenge ends in failure with a "Time Attack Challenge Failed" message.</p>
+
+      <h3>Q: Can I lose the game permanently?</h3>
+      <p><strong>A:</strong> While there's no permanent game over in Standard Mode, severe mismanagement or climate events in challenge modes can make recovery very difficult. You can always restart from the main menu.</p>
+
+      <h3>Q: How does the fundraising cooldown work?</h3>
+      <p><strong>A:</strong> After hosting a fundraiser, you must wait 5 days before organizing another. The cooldown indicator shows remaining days.</p>
+
+      <h3>Q: What's the maximum budget I can have?</h3>
+      <p><strong>A:</strong> The budget cap is $7,500. Once reached, fundraising options will be disabled until you spend some funds.</p>
+
+      <h3>Q: How do seasons affect gameplay?</h3>
+      <p><strong>A:</strong> Seasons change every 30 days: Spring (+5 health), Summer (-2 water quality), Autumn (+1 water quality), Winter (+2 water quality). Plan restoration activities accordingly.</p>
+
+      <h3>Q: Why can't I discover all wildlife species?</h3>
+      <p><strong>A:</strong> Different species require specific habitats and locations. Explore different ACT areas and observe wildlife in appropriate habitats. Some rare species have lower discovery chances.</p>
+
+      <h3>Q: How do I switch between locations?</h3>
+      <p><strong>A:</strong> Click on any discovered location marker on the map, or use the "Explore new areas" action to discover and travel to new locations.</p>
+
+      <h3>Q: What do the different colored action buttons mean?</h3>
+      <p><strong>A:</strong> Button colors indicate action types: Green = general actions, Blue = exploration, Purple = projects, Orange = fundraising, Red = high-impact actions.</p>
+
+      <h3>Q: How do I view my progress over time?</h3>
+      <p><strong>A:</strong> Click "Show Charts" in the header to view ecosystem metrics and climate data graphs over your gameplay duration.</p>
+
+      <h3>Q: Where can I find more information about ACT conservation?</h3>
+      <p><strong>A:</strong> Watch for "ACT Fact" popups in the story log for real-world information about the territory's unique environments and conservation efforts!</p>
+
+      <hr>
+
+      <h2 id="contact-credits">Contact &amp; Credits</h2>
+      <p>EcoQuest: Australian Capital Territory is an educational project designed to raise awareness about ecological restoration and conservation across the ACT's diverse landscapes. The game highlights the territory's unique ecosystems, endangered species, and innovative conservation programs.</p>
+
+      <p><strong>Special Features of ACT Conservation Highlighted:</strong></p>
+      <ul>
+        <li>World-leading feral-proof sanctuaries at Mulligans Flat</li>
+        <li>Successful species reintroduction programs</li>
+        <li>Integration of Traditional Owner knowledge in land management</li>
+        <li>Urban biodiversity corridors in Canberra</li>
+        <li>Protection of critically endangered species found only in the ACT region</li>
+        <li>ACT's leadership in renewable energy and climate action</li>
+      </ul>
+
+      <p class="meta">Enjoy the adventure, and good luck restoring the Australian Capital Territory's natural heritage!</p>
+
+      <!-- Close button placed inside the article so it prints with the guide -->
+      <button id="close-guide" onclick="closeGuide()">Close user guide</button>
+    </article>
+  </div>
+
+<script>
+// expose a global close function so the onclick works
+window.closeGuide = function () {
+  window.close(); // close the tab
+};
+
+
+  // Build ToC from headings
+  (function(){
+    const tocList = document.getElementById('tocList');
+    const headings = document.querySelectorAll('article.guide h1, article.guide h2, article.guide h3');
+    const frag = document.createDocumentFragment();
+
+    headings.forEach(h => {
+      // ensure each heading has an id
+      if (!h.id) {
+        h.id = h.textContent.trim().toLowerCase().replace(/[^\w]+/g, '-');
+      }
+      // create entry
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + encodeURIComponent(h.id);
+      a.textContent = h.textContent;
+      // smaller links for h3
+      if (h.tagName.toLowerCase() === 'h3') a.className = 'small';
+      a.addEventListener('click', function(e){
+        // smooth scroll and focus
+        e.preventDefault();
+        const target = document.getElementById(h.id);
+        if (target) {
+          history.replaceState(null, '', '#' + encodeURIComponent(h.id));
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          target.focus({preventScroll:true});
+        }
+      });
+      li.appendChild(a);
+      frag.appendChild(li);
+    });
+
+    tocList.appendChild(frag);
+
+    // Filter / search
+    const filter = document.getElementById('tocFilter');
+    filter.addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      Array.from(tocList.children).forEach(li => {
+        const t = li.textContent.toLowerCase();
+        li.style.display = q === '' || t.includes(q) ? '' : 'none';
+      });
+    });
+
+    // Toggle compact (example: collapse h3 entries)
+    const toggle = document.getElementById('toggleToc');
+    let compact = false;
+    toggle.addEventListener('click', () => {
+      compact = !compact;
+      Array.from(tocList.children).forEach(li => {
+        const a = li.querySelector('a');
+        if (a && a.classList.contains('small')) {
+          li.style.display = compact ? 'none' : '';
+        }
+      });
+      toggle.textContent = compact ? '☷' : '☰';
+    });
+
+    // If page loads with hash, smooth scroll to it
+    window.addEventListener('load', () => {
+      if (location.hash) {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const el = document.getElementById(id);
+        if (el) setTimeout(()=> el.scrollIntoView({behavior:'smooth'}), 120);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
