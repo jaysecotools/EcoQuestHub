@@ -3,224 +3,593 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EcoQuest Hub</title>
-
-<link rel="stylesheet" href="css/styles.css">
+<title>EcoQuest Hub - Australia</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
 * {
   box-sizing: border-box;
-}
-
-/* Page Base */
-body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  color: #143b2e;
-  background: linear-gradient(120deg, #eaf7f2, #f4fbf8, #e6f5ef);
-  overflow-x: hidden;
+  padding: 0;
 }
 
-/* ===== Animated Blob Background ===== */
-.blob-layer {
+/* Page Base - Matching the game's seasonal gradient */
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  color: #1a3c32;
+  min-height: 100vh;
+  overflow-x: hidden;
+  
+  /* Seasonal gradient background from the game */
+  background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 25%, #ffd3b6 50%, #ffaaa5 75%, #ff8b94 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 30s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* NSW pattern overlay matching the game */
+.nsw-pattern {
   position: fixed;
   inset: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23e0f2e9" opacity="0.15"/><path d="M20,30 Q40,20 60,30 T100,40 L90,70 Q70,90 40,80 T10,60 Z" fill="%23a8e6cf" opacity="0.25"/></svg>');
+  background-size: 300px 300px;
   z-index: -1;
-  overflow: hidden;
-  filter: blur(50px);
+  pointer-events: none;
 }
 
-.blob {
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle at 30% 30%, #4fbf9a, #2f8f6f);
-  opacity: 0.25;
-  border-radius: 50%;
-  animation: blobMove 24s infinite ease-in-out, blobMorph 14s infinite ease-in-out;
-}
-
-.blob.alt {
-  width: 680px;
-  height: 680px;
-  background: radial-gradient(circle at 30% 30%, #78d8b8, #4fbf9a);
-  opacity: 0.2;
-  animation-delay: 6s;
-}
-
-/* Blob motion */
-@keyframes blobMove {
-  0% { transform: translate(-15%, -10%); }
-  50% { transform: translate(75%, 45%); }
-  100% { transform: translate(-15%, -10%); }
-}
-
-@keyframes blobMorph {
-  0% { border-radius: 42% 58% 55% 45% / 45% 50% 50% 55%; }
-  50% { border-radius: 58% 42% 45% 55% / 55% 45% 55% 45%; }
-  100% { border-radius: 42% 58% 55% 45% / 45% 50% 50% 55%; }
-}
-
-/* ===== Header ===== */
+/* ===== Header with game-like styling ===== */
 header {
   text-align: center;
-  padding: 3rem 1.6rem 2.6rem;
+  padding: 3.5rem 1.6rem 3rem;
   color: white;
-  background: linear-gradient(135deg, #2f8f6f, #4fbf9a);
-  border-bottom-left-radius: 34px;
-  border-bottom-right-radius: 34px;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+  background: linear-gradient(135deg, #2e7d32, #388e3c, #43a047);
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  box-shadow: 0 10px 32px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+/* Header background texture */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path d="M40,40 Q80,20 120,40 T200,60 L180,140 Q140,180 80,160 T20,120 Z" fill="white" opacity="0.05"/></svg>');
+  background-size: 300px;
 }
 
 header h1 {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
   margin: 0;
-  font-size: 2.4rem;
-  letter-spacing: 0.3px;
+  font-size: 3rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  background: linear-gradient(90deg, #fff, #e0f7e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 header p {
-  margin-top: 0.6rem;
+  margin-top: 0.8rem;
+  font-size: 1.2rem;
   opacity: 0.95;
-  font-size: 1.05rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 300;
 }
+
+/* Stats bar matching game UI */
+.stats-bar {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 1.2rem 2rem;
+  max-width: 800px;
+  margin: -2rem auto 2.5rem auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+  z-index: 10;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.stat-item {
+  padding: 0.5rem;
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  display: block;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 0.3rem;
+}
+
+.stat-number.regions { color: #2e7d32; }
+.stat-number.species { color: #1976d2; }
+.stat-number.projects { color: #ff9800; }
+.stat-number.learning { color: #7b1fa2; }
 
 /* ===== Grid Layout ===== */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.8rem;
   padding: 2.2rem;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: auto;
+  padding-top: 0;
 }
 
-/* ===== Cards ===== */
+/* ===== Cards with game styling ===== */
 .card {
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(10px);
-  border-radius: 18px;
-  padding: 1.6rem;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem 1.8rem;
   text-decoration: none;
-  color: inherit;
-  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease;
-  border-left: 6px solid #4fbf9a;
+  color: #1a3c32;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-left: 8px solid #4CAF50;
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.4);
 }
 
-/* Hover Lift */
+/* Card state-specific colors */
+.card[href*="NSW"] { border-left-color: #FF6B6B; }
+.card[href*="NT"] { border-left-color: #8338EC; }
+.card[href*="QLD"] { border-left-color: #FFD166; }
+.card[href*="SA"] { border-left-color: #118AB2; }
+.card[href*="TAS"] { border-left-color: #9D4EDD; }
+.card[href*="Vic"] { border-left-color: #4ECDC4; }
+.card[href*="WA"] { border-left-color: #06D6A0; }
+.card[href*="Gippsland"] { border-left-color: #2A9D8F; }
+.card.coming-soon { border-left-color: #aaa; }
+
+/* Hover Lift with game-like effects */
 .card:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 14px 34px rgba(0,0,0,0.14);
-  border-left-color: #2f8f6f;
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+  border-color: transparent;
 }
 
-/* Soft highlight sweep */
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.card:hover::after {
+.card:hover::before {
   opacity: 1;
 }
 
-/* Titles */
+/* Animated gradient overlay on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(76,175,80,0.1) 0%, rgba(76,175,80,0) 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* Card content */
 .card h2 {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
   margin-top: 0;
-  font-size: 1.3rem;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card h2 i {
+  font-size: 1.4rem;
+  opacity: 0.9;
 }
 
 .card p {
   margin-bottom: 0;
   opacity: 0.85;
+  font-size: 1.1rem;
+  font-weight: 400;
 }
 
-/* Coming Soon */
-.coming-soon {
-  opacity: 0.55;
-  border-left-color: #aaa;
+/* State icons */
+.card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  color: white;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.card[href*="NSW"] .card-icon { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); }
+.card[href*="NT"] .card-icon { background: linear-gradient(135deg, #8338EC, #9D5EED); }
+.card[href*="QLD"] .card-icon { background: linear-gradient(135deg, #FFD166, #FFDE8A); }
+.card[href*="SA"] .card-icon { background: linear-gradient(135deg, #118AB2, #2AA3D1); }
+.card[href*="TAS"] .card-icon { background: linear-gradient(135deg, #9D4EDD, #B370F0); }
+.card[href*="Vic"] .card-icon { background: linear-gradient(135deg, #4ECDC4, #6AE0D8); }
+.card[href*="WA"] .card-icon { background: linear-gradient(135deg, #06D6A0, #2CE8B5); }
+.card[href*="Gippsland"] .card-icon { background: linear-gradient(135deg, #2A9D8F, #44B6A8); }
+
+/* Coming Soon card */
+.card.coming-soon {
+  opacity: 0.7;
   cursor: not-allowed;
   pointer-events: none;
+  background: rgba(255,255,255,0.7);
+}
+
+.card.coming-soon::after {
+  content: "Coming Soon";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff9800;
+  color: white;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Pulse animation for ACT card */
+.card.coming-soon {
+  animation: gentlePulse 2.5s infinite;
+}
+
+@keyframes gentlePulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.7; }
 }
 
 /* ===== Footer ===== */
 footer {
   text-align: center;
-  padding: 1.6rem;
-  font-size: 0.9rem;
-  opacity: 0.75;
+  padding: 2.5rem 1.6rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  color: #1a3c32;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(5px);
+}
+
+footer p {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.footer-links a {
+  color: #2e7d32;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.footer-links a:hover {
+  color: #1a3c32;
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  header {
+    padding: 2.5rem 1.2rem 2.2rem;
+  }
+  
+  header h1 {
+    font-size: 2.2rem;
+  }
+  
+  header p {
+    font-size: 1rem;
+  }
+  
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: -1.5rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    padding: 1.5rem;
+    gap: 1.4rem;
+  }
+  
+  .card {
+    padding: 1.6rem 1.4rem;
+  }
+  
+  .card h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-bar {
+    grid-template-columns: 1fr;
+    margin-top: -1rem;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-links {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+}
+
+/* Seasonal overlay from game */
+.seasonal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.1;
+  background: radial-gradient(circle at 30% 30%, #a8e6cf 0%, transparent 70%);
+}
+
+/* Success message animation */
+.success-message {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  z-index: 1000;
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.success-message.show {
+  transform: translateX(0);
 }
 </style>
 </head>
 <body>
 
-<div class="blob-layer">
-  <div class="blob"></div>
-  <div class="blob alt"></div>
-</div>
+<div class="nsw-pattern"></div>
+<div class="seasonal-overlay"></div>
 
 <header>
-  <h1>EcoQuest Hub</h1>
-  <p>Choose a regional EcoQuest environmental learning game</p>
+  <h1>EcoQuest Australia</h1>
+  <p>Interactive environmental learning games for every Australian state and territory</p>
 </header>
+
+<!-- Stats bar matching game UI -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number regions">9</span>
+    <span class="stat-label">Regions</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number species">100+</span>
+    <span class="stat-label">Native Species</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number projects">50+</span>
+    <span class="stat-label">Conservation Projects</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number learning">∞</span>
+    <span class="stat-label">Learning Outcomes</span>
+  </div>
+</div>
 
 <main class="grid">
 
   <a class="card" href="EcoQuestNSW/">
-    <h2>EcoQuest NSW</h2>
-    <p>New South Wales</p>
+    <div class="card-icon">
+      <i class="fas fa-sun"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest NSW</h2>
+    <p>New South Wales - Blue Mountains & Coastal Ecosystems</p>
   </a>
 
   <a class="card" href="EcoQuestNT/">
-    <h2>EcoQuest NT</h2>
-    <p>Northern Territory</p>
+    <div class="card-icon">
+      <i class="fas fa-fire"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest NT</h2>
+    <p>Northern Territory - Kakadu, Uluru & Desert Ecosystems</p>
   </a>
 
   <a class="card" href="EcoQuestQLD/">
-    <h2>EcoQuest QLD</h2>
-    <p>Queensland</p>
+    <div class="card-icon">
+      <i class="fas fa-water"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest QLD</h2>
+    <p>Queensland - Great Barrier Reef & Daintree Rainforest</p>
   </a>
 
   <a class="card" href="EcoQuestSA/">
-    <h2>EcoQuest SA</h2>
-    <p>South Australia</p>
+    <div class="card-icon">
+      <i class="fas fa-wine-bottle"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest SA</h2>
+    <p>South Australia - Murray-Darling Basin & Kangaroo Island</p>
   </a>
 
   <a class="card" href="EcoQuestTAS/">
-    <h2>EcoQuest TAS</h2>
-    <p>Tasmania</p>
+    <div class="card-icon">
+      <i class="fas fa-hiking"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest TAS</h2>
+    <p>Tasmania - Wilderness World Heritage Area</p>
   </a>
 
   <a class="card" href="EcoQuestVic/">
-    <h2>EcoQuest VIC</h2>
-    <p>Victoria</p>
+    <div class="card-icon">
+      <i class="fas fa-mountain"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest VIC</h2>
+    <p>Victoria - Alpine Regions & Great Ocean Road</p>
   </a>
 
   <a class="card" href="EcoQuestWA/">
-    <h2>EcoQuest WA</h2>
-    <p>Western Australia</p>
+    <div class="card-icon">
+      <i class="fas fa-tree"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest WA</h2>
+    <p>Western Australia - Outback, Kimberley & Ningaloo Reef</p>
   </a>
 
   <a class="card" href="EcoQuestGippsland/">
-    <h2>EcoQuest Gippsland</h2>
-    <p>Regional Victoria</p>
+    <div class="card-icon">
+      <i class="fas fa-fish"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest Gippsland</h2>
+    <p>Regional Victoria - Lakes, Forests & Coastal Wilderness</p>
   </a>
 
   <div class="card coming-soon">
-    <h2>EcoQuest ACT</h2>
-    <p>Coming soon</p>
+    <div class="card-icon">
+      <i class="fas fa-landmark"></i>
+    </div>
+    <h2><i class="fas fa-map-marker-alt"></i> EcoQuest ACT</h2>
+    <p>Australian Capital Territory - Bush Capital & Namadgi National Park</p>
   </div>
 
 </main>
 
 <footer>
   <p>Created by Jay Rowley — EcoQuest Environmental Learning Games</p>
+  <div class="footer-links">
+    <a href="mailto:info@ecoquest.edu.au">
+      <i class="fas fa-envelope"></i> info@ecoquest.edu.au
+    </a>
+    <a href="https://github.com/jayrowley" target="_blank">
+      <i class="fab fa-github"></i> GitHub
+    </a>
+  </div>
 </footer>
 
+<script>
+// Simple interactions to match game feel
+document.addEventListener('DOMContentLoaded', function() {
+  // Add click sound effect (optional)
+  const cards = document.querySelectorAll('.card[href]');
+  
+  cards.forEach(card => {
+    card.addEventListener('click', function(e) {
+      // Add a subtle click effect
+      this.style.transform = 'translateY(-5px) scale(0.99)';
+      setTimeout(() => {
+        this.style.transform = '';
+      }, 150);
+      
+      // Log which game was selected
+      const gameName = this.querySelector('h2').textContent;
+      console.log(`🌿 Launching ${gameName}...`);
+    });
+    
+    // Enhanced hover effect
+    card.addEventListener('mouseenter', function() {
+      const icon = this.querySelector('.card-icon');
+      if (icon) {
+        icon.style.transform = 'scale(1.1) rotate(5deg)';
+        icon.style.transition = 'transform 0.3s ease';
+      }
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      const icon = this.querySelector('.card-icon');
+      if (icon) {
+        icon.style.transform = 'scale(1) rotate(0deg)';
+      }
+    });
+  });
+  
+  // Simulate a "game selection" animation
+  const header = document.querySelector('header h1');
+  if (header) {
+    setTimeout(() => {
+      header.style.animation = 'none';
+      setTimeout(() => {
+        header.style.animation = '';
+      }, 10);
+    }, 1000);
+  }
+  
+  // Add seasonal effect (like in the game)
+  const seasons = ['spring', 'summer', 'autumn', 'winter'];
+  const seasonalColors = [
+    'radial-gradient(circle at 30% 30%, #a8e6cf 0%, transparent 70%)',
+    'radial-gradient(circle at 30% 30%, #ffd3b6 0%, transparent 70%)',
+    'radial-gradient(circle at 30% 30%, #ffaaa5 0%, transparent 70%)',
+    'radial-gradient(circle at 30% 30%, #dcedc1 0%, transparent 70%)'
+  ];
+  
+  let currentSeason = 0;
+  const overlay = document.querySelector('.seasonal-overlay');
+  
+  // Change season every 20 seconds (optional)
+  setInterval(() => {
+    if (overlay) {
+      overlay.style.opacity = '0';
+      setTimeout(() => {
+        currentSeason = (currentSeason + 1) % seasons.length;
+        overlay.style.background = seasonalColors[currentSeason];
+        overlay.style.opacity = '0.1';
+      }, 500);
+    }
+  }, 20000);
+  
+  // Show a welcome message
+  setTimeout(() => {
+    console.log('🌿 Welcome to EcoQuest Australia! Choose a region to begin your conservation adventure.');
+  }, 1500);
+});
+</script>
 </body>
 </html>
